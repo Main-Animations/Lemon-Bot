@@ -1,7 +1,15 @@
 import os
 from dotenv import load_dotenv
 
-load_dotenv(os.path.join(os.path.dirname(__file__), "..", ".env"))
+# Try parent dir first (local), then current dir (Glitch)
+parent_env = os.path.join(os.path.dirname(__file__), "..", ".env")
+local_env = os.path.join(os.path.dirname(__file__), ".env")
+if os.path.exists(parent_env):
+    load_dotenv(parent_env)
+elif os.path.exists(local_env):
+    load_dotenv(local_env)
+else:
+    load_dotenv()
 
 BOT_TOKEN = os.getenv("BOT_TOKEN", "")
 MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017")
