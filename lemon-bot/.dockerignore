@@ -1,0 +1,12 @@
+__pycache__
+*.pyc
+.env
+.bot_pid
+bot.log
+test.log
+test_output.txt
+.git
+.gitignore
+start.bat
+stop.bat
+package-lock.json
