@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { MongoClient } from 'mongodb'
 
-const MONGO_URI = 'mongodb://LemonBot:MGLFp6AjjLZOuLsn@ac-azkvtam-shard-00-00.sgradp3.mongodb.net:27017,ac-azkvtam-shard-00-01.sgradp3.mongodb.net:27017,ac-azkvtam-shard-00-02.sgradp3.mongodb.net:27017/lemonbot?ssl=true&authSource=admin&retryWrites=true&w=majority'
+const MONGO_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017'
 
 let cachedClient = null
 let cachedDb = null

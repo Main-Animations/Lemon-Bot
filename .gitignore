@@ -1,0 +1,10 @@
+node_modules/
+.next/
+.env
+.env.local
+*.log
+*.pid
+test_output.txt
+__pycache__/
+*.pyc
+.DS_Store
