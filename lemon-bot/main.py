@@ -3,10 +3,12 @@ import sys
 import time
 import signal
 import asyncio
+import threading
 import discord
 from discord.ext import commands, tasks
 import config
 import database.db as db
+from http.server import HTTPServer, BaseHTTPRequestHandler
 
 intents = discord.Intents.default()
 intents.message_content = True
@@ -16,6 +18,25 @@ intents.members = True
 bot = commands.Bot(command_prefix=config.PREFIX, intents=intents, help_command=None)
 
 START_TIME = time.time()
+
+
+class HealthHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.send_header("Content-Type", "text/plain")
+        self.end_headers()
+        self.wfile.write(b"ok")
+
+    def log_message(self, format, *args):
+        pass
+
+
+def start_health_server():
+    port = int(os.getenv("PORT", 8080))
+    server = HTTPServer(("0.0.0.0", port), HealthHandler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    print(f"[HEALTH] Server running on port {port}")
 
 
 def handle_shutdown(sig, frame):
@@ -129,6 +150,7 @@ async def load_cogs():
 
 
 async def main():
+    start_health_server()
     async with bot:
         await load_cogs()
         await bot.start(config.BOT_TOKEN)
